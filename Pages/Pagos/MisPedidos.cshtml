@@ -1,0 +1,38 @@
+﻿@page
+@model MisPedidosModel
+@{
+    ViewData["Title"] = "Mis Pedidos";
+}
+
+<h2>Mis Pedidos</h2>
+
+@if (Model.Pedidos == null)
+{
+    <p>Cargando...</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr><th>ID</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.Pedidos)
+            {
+                <tr>
+                    <td>@p.IdPedido</td>
+                    <td>@p.FechaPedido.ToShortDateString()</td>
+                    <td>$@p.Total</td>
+                    <td>@p.Estado</td>
+                    <td>
+                        <a asp-page="DetallePedido" asp-route-id="@p.IdPedido">Ver</a>
+                        @if (p.Estado == "PENDIENTE_PAGO")
+                        {
+                            <a asp-page="Pagar" asp-route-id="@p.IdPedido">Pagar</a>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

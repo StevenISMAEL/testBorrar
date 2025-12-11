@@ -1,0 +1,33 @@
+﻿@page
+@model AutorizarModel
+@{
+    <form method="post">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Pedido</th>
+                    <th>Monto</th>
+                    <th>Estado</th>
+                    <th>Autorizar Envío</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pago in Model.Pagos)
+                {
+                    <tr>
+                        <td>@pago.PedidoId</td>
+                        <td>@pago.Monto.ToString("C")</td>
+                        <td>@pago.EstadoPago.Estado</td>
+                        <td>
+                            <input type="checkbox" name="autorizados"
+                                   value="@pago.PedidoId" @(pago.EstadoPago.Estado == "Pagado" ? "" : "disabled") />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-primary">Confirmar Autorizaciones</button>
+    </form>
+
+}

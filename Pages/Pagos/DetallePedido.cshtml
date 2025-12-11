@@ -1,0 +1,28 @@
+﻿@page "{id:int}"
+@model DetallePedidoModel
+
+@{
+    ViewData["Title"] = "Detalle del Pedido";
+}
+
+<h2>Pedido #@Model.Pedido.IdPedido</h2>
+
+<p>Estado: @Model.Pedido.Estado</p>
+<p>Total: $@Model.Pedido.Total</p>
+
+<table>
+    <thead>
+        <tr><th>Producto</th><th>Cantidad</th><th>Precio</th><th>Subtotal</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model.Pedido.Detalles)
+        {
+            <tr>
+                <td>@d.NombreProductoSnapshot</td>
+                <td>@d.Cantidad</td>
+                <td>$@d.PrecioUnitarioSnapshot</td>
+                <td>$@d.Subtotal</td>
+            </tr>
+        }
+    </tbody>
+</table>

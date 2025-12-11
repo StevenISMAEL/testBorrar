@@ -1,0 +1,48 @@
+﻿@page
+@model IndexModel
+
+<h2>Listado de Pagos</h2>
+
+@if (!Model.Pagos.Any())
+{
+    <p>No hay pagos registrados.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Pedido</th>
+                <th>Monto</th>
+                <th>Tipo</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pago in Model.Pagos)
+            {
+                <tr>
+                    <td>@pago.Id</td>
+                    <td>@pago.PedidoId</td>
+                    <td>@pago.Monto</td>
+                    <td>@pago.TipoPago.Nombre</td>
+                    <td>@pago.EstadoPago.Estado</td>
+                    <td>@pago.FechaPago.ToShortDateString()</td>
+                    <td>
+                        @if (pago.EstadoPago.Estado == "Pagado")
+                        {
+                            <a asp-page="ActualizarPedido" asp-route-id="@pago.PedidoId" class="btn btn-warning btn-sm">
+                                Cambiar estado del pedido
+                            </a>
+                        }
+                    </td>
+                </tr>
+            }
+
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-primary" asp-page="Crear">Registrar nuevo pago</a>

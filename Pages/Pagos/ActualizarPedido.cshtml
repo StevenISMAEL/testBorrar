@@ -1,0 +1,19 @@
+﻿@page "{id:int}"
+@model ActualizarPedidoModel
+@{
+    ViewData["Title"] = "Actualizar Estado del Pedido";
+}
+
+<h2>Actualizar Estado del Pedido</h2>
+
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+    <div class="alert alert-info">@Model.Mensaje</div>
+}
+
+<p>Pedido ID: <strong>@Model.Id</strong></p>
+
+<form method="post">
+    <button type="submit" class="btn btn-success">Confirmar cambio a “Pagado”</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancelar</a>
+</form>

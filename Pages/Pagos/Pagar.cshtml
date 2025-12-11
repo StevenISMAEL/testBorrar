@@ -1,0 +1,17 @@
+﻿@page "{id:int}"
+@model PagarModel
+
+@{
+    ViewData["Title"] = "Pagar Pedido";
+}
+
+<h2>Pagar Pedido #@Model.IdPedido</h2>
+
+@if (Model.Exito)
+{
+    <p style="color:green">Pedido pagado correctamente.</p>
+}
+else if (!string.IsNullOrEmpty(Model.Error))
+{
+    <p style="color:red">@Model.Error</p>
+}
